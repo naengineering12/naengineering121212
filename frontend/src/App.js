@@ -522,8 +522,8 @@ function RouteSEO() {
 
     const page = (() => {
       if (path === "/") return {
-        title: "General Order Supplies and Services | NA Engineering",
-        description: "NA Engineering Solutions provides general order supplies and services in Lahore, including industrial, electrical, mechanical, PPE and maintenance supplies."
+        title: "General Order Supplies in Lahore | NA Engineering Solutions",
+        description: "NA Engineering Solutions provides General Order Supplies & Services, engineering services, engineering support and project support in Lahore, Pakistan, for industrial and commercial requirements."
       };
       if (path === "/services") return {
         title: "Engineering Services in Lahore | NA Engineering Solutions",
