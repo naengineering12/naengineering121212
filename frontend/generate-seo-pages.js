@@ -130,6 +130,24 @@ function routeMetadata(route) {
   return null;
 }
 
+const serviceKeywordMap = {
+  "engineering-consultancy": ["engineering consultancy in Lahore", "engineering project planning", "technical engineering review", "project coordination"],
+  "civil-engineering": ["civil engineering in Lahore", "industrial civil works", "concrete works", "industrial flooring", "site development"],
+  "mechanical-engineering": ["mechanical engineering services in Lahore", "industrial mechanical maintenance", "pump and motor maintenance", "conveyor maintenance", "industrial fabrication"],
+  "peb-works": ["PEB contractor in Lahore", "pre-engineered buildings", "industrial steel sheds", "steel structure installation", "PEB roofing and cladding"],
+  "electrical-works": ["industrial electrical works in Lahore", "industrial electrical contractor", "electrical installation", "electrical panels and cabling", "industrial electrical maintenance"],
+  "mechanical-electrical-supplies": ["mechanical and electrical supplies in Lahore", "industrial motors supplier", "industrial pumps supplier", "gearboxes and valves", "electrical panels and cables"],
+  "utilities-facility-maintenance": ["industrial maintenance services in Lahore", "factory utility maintenance", "boiler maintenance", "compressor maintenance", "preventive maintenance"],
+  "boiler-chemicals": ["boiler water treatment chemicals in Lahore", "boiler scale inhibitor", "oxygen scavenger chemicals", "boiler water testing", "chemical dosing support"],
+  "seamless-pipes-fittings": ["seamless pipes supplier in Lahore", "seamless MS pipes", "stainless steel pipes and fittings", "industrial pipe flanges", "pipe elbows and reducers"],
+  "wastewater-treatment-plant": ["wastewater treatment plant services in Lahore", "WWTP equipment", "wastewater pumps and blowers", "diffusers and dosing systems", "wastewater plant maintenance"],
+  "hvac-supplies-services": ["HVAC services in Lahore", "industrial HVAC contractor", "HVAC ducting", "chiller and AHU maintenance", "ventilation systems"],
+  "fire-fighting-equipment": ["fire fighting equipment in Lahore", "industrial fire protection systems", "fire extinguishers supplier", "fire hydrant and hose systems", "fire sprinkler equipment"],
+  "safety-security-systems": ["safety and security systems in Lahore", "CCTV systems supplier", "access control systems", "biometric attendance systems", "fire alarm and emergency lighting"],
+  "waterproofing-solutions": ["waterproofing services in Lahore", "roof waterproofing", "basement waterproofing", "water tank waterproofing", "leakage repair"],
+  "pumps-valves-pneumatic": ["industrial pumps and valves supplier in Lahore", "centrifugal pumps", "submersible pumps", "industrial valves", "pneumatic fittings and accessories"]
+};
+
 function makeSchema(route, page) {
   if (page.noindex || route === "/") return null;
   const canonical = "https://www.naengineeringsolutions.com" + route;
@@ -139,6 +157,7 @@ function makeSchema(route, page) {
     name: page.title.split(" | ")[0],
     url: canonical,
     description: page.description,
+    ...(page.type === "service" && page.service ? { keywords: serviceKeywordMap[page.service.slug] || [page.service.title, "Lahore", "Pakistan"] } : {}),
     isPartOf: { "@id": "https://www.naengineeringsolutions.com/#website" },
     about: { "@id": "https://www.naengineeringsolutions.com/#business" }
   }];
@@ -212,7 +231,11 @@ function makeSchema(route, page) {
       name: page.service.title,
       description: page.description,
       serviceType: page.service.title,
-      areaServed: { "@type": "City", name: "Lahore" },
+      keywords: serviceKeywordMap[page.service.slug] || [page.service.title, "Lahore", "Pakistan"],
+      areaServed: [
+        { "@type": "City", name: "Lahore" },
+        { "@type": "Country", name: "Pakistan" }
+      ],
       provider: { "@id": "https://www.naengineeringsolutions.com/#business" },
       url: canonical
     });
